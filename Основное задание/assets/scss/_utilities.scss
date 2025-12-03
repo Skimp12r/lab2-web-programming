@@ -1,0 +1,151 @@
+
+
+
+.ease-linear {
+  transition-timing-function: linear !important;
+}
+
+.ease-in {
+  transition-timing-function: ease-in !important;
+}
+
+.ease-out {
+  transition-timing-function: ease-out !important;
+}
+
+.ease-in-out {
+  transition-timing-function: ease-in-out !important;
+}
+
+.ease-bounce {
+  transition-timing-function: $easing-bounce !important;
+}
+
+.ease-smooth {
+  transition-timing-function: $easing-smooth !important;
+}
+
+// Трансформации (из ЛР2: поворот элементов)
+.rotate-on-hover {
+  @include transition(transform, $transition-slow);
+  
+  @include hover-focus {
+    @include transform(rotate(180deg));
+  }
+}
+
+.rotate-360-on-hover {
+  @include transition(transform, 0.8s, $easing-bounce);
+  
+  @include hover-focus {
+    @include transform(rotate(360deg));
+  }
+}
+
+.hover-zoom {
+  @include transition(transform, 0.4s, ease-in-out);
+  
+  @include hover-focus {
+    @include transform(scale(1.05));
+  }
+}
+
+// Отступы (математика SCSS: проценты/расчёты)
+@for $i from 0 through 5 {
+  .m-#{$i} {
+    margin: #{$i * $spacing-sm} !important;
+  }
+  
+  .mt-#{$i} {
+    margin-top: #{$i * $spacing-sm} !important;
+  }
+  
+  .mb-#{$i} {
+    margin-bottom: #{$i * $spacing-sm} !important;
+  }
+  
+  .ml-#{$i} {
+    margin-left: #{$i * $spacing-sm} !important;
+  }
+  
+  .mr-#{$i} {
+    margin-right: #{$i * $spacing-sm} !important;
+  }
+  
+  .p-#{$i} {
+    padding: #{$i * $spacing-sm} !important;
+  }
+  
+  .pt-#{$i} {
+    padding-top: #{$i * $spacing-sm} !important;
+  }
+  
+  .pb-#{$i} {
+    padding-bottom: #{$i * $spacing-sm} !important;
+  }
+  
+  .pl-#{$i} {
+    padding-left: #{$i * $spacing-sm} !important;
+  }
+  
+  .pr-#{$i} {
+    padding-right: #{$i * $spacing-sm} !important;
+  }
+}
+
+// Цвета текста
+.text-primary { color: $brand-primary !important; }
+.text-secondary { color: $brand-secondary !important; }
+.text-success { color: $brand-success !important; }
+.text-danger { color: $brand-danger !important; }
+.text-warning { color: $brand-warning !important; }
+.text-muted { color: $text-muted !important; }
+
+// Фоны
+.bg-primary { background-color: $brand-primary !important; }
+.bg-secondary { background-color: $brand-secondary !important; }
+.bg-success { background-color: $brand-success !important; }
+.bg-danger { background-color: $brand-danger !important; }
+.bg-warning { background-color: $brand-warning !important; }
+.bg-light { background-color: $bg-light !important; }
+.bg-white { background-color: $bg-white !important; }
+
+// Скрытие элементов (доступность)
+.visually-hidden {
+  @include visually-hidden;
+}
+
+// Центрирование
+.text-center { text-align: center !important; }
+.mx-auto { 
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+// Флекс-утилиты
+.d-flex { display: flex !important; }
+.flex-column { flex-direction: column !important; }
+.align-items-center { align-items: center !important; }
+.justify-content-center { justify-content: center !important; }
+.justify-content-between { justify-content: space-between !important; }
+
+// Адаптивные утилиты (из ЛР2: брейкпоинты)
+@include media-xs {
+  .d-xs-none { display: none !important; }
+  .text-xs-center { text-align: center !important; }
+}
+
+@include media-sm {
+  .d-sm-block { display: block !important; }
+  .d-sm-flex { display: flex !important; }
+}
+
+@include media-md {
+  .d-md-block { display: block !important; }
+  .d-md-flex { display: flex !important; }
+}
+
+@include media-lg {
+  .d-lg-block { display: block !important; }
+  .d-lg-flex { display: flex !important; }
+}

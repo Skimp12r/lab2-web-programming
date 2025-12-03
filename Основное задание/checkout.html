@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="оформление заказа, доставка, оплата, автомагазин">
+    <meta name="description" content="Оформление заказа: контакты, доставка, оплата. Поля с валидацией.">
+    <title>Оформление заказа</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="border-bottom bg-white">
+        <nav class="navbar navbar-expand-lg container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="assets/img/logo.svg" alt="Логотип" width="36" height="36">
+                <span class="fw-bold">Автомагазин</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">Корзина</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="checkout.html">Оформление</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="py-4">
+        <div class="container">
+            <h1 class="h3 mb-4">Оформление заказа</h1>
+            <form class="row g-3" novalidate>
+                <div class="col-md-6">
+                    <label for="name" class="form-label">Имя</label>
+                    <input type="text" class="form-control" id="name" name="name" required minlength="2" placeholder="Иван">
+                </div>
+                <div class="col-md-6">
+                    <label for="surname" class="form-label">Фамилия</label>
+                    <input type="text" class="form-control" id="surname" name="surname" required minlength="2" placeholder="Иванов">
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required placeholder="name@example.com">
+                </div>
+                <div class="col-md-6">
+                    <label for="phone" class="form-label">Телефон</label>
+                    <input type="tel" class="form-control" id="phone" name="phone" required pattern="^\+?\d{10,15}$" placeholder="+79991234567">
+                    <div class="form-text">Только цифры, можно с +, от 10 до 15 символов.</div>
+                </div>
+                <div class="col-12">
+                    <label for="address" class="form-label">Адрес</label>
+                    <input type="text" class="form-control" id="address" name="address" required placeholder="Город, улица, дом, квартира">
+                </div>
+                <div class="col-md-6">
+                    <label for="delivery" class="form-label">Способ доставки</label>
+                    <select class="form-select" id="delivery" name="delivery" required>
+                        <option value="" selected disabled>Выберите...</option>
+                        <option value="courier">Курьер</option>
+                        <option value="pickup">Самовывоз</option>
+                        <option value="post">Почта</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="payment" class="form-label">Оплата</label>
+                    <select class="form-select" id="payment" name="payment" required>
+                        <option value="" selected disabled>Выберите...</option>
+                        <option value="card">Банковская карта</option>
+                        <option value="cash">Наличными</option>
+                        <option value="online">Онлайн-кошелёк</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label for="comment" class="form-label">Комментарий</label>
+                    <textarea class="form-control" id="comment" name="comment" rows="3" maxlength="500" placeholder="Пожелания к заказу"></textarea>
+                </div>
+                <div class="col-12 d-flex justify-content-end">
+                    <button class="btn btn-primary" type="submit">Оформить</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="py-4 border-top mt-auto">
+        <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+            <span class="text-muted">\u00A9 <span id="year"></span> Автомагазин</span>
+            <a href="contacts.html" class="link-secondary">Связаться с нами</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

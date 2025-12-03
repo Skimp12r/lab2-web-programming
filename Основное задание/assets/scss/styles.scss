@@ -1,0 +1,42 @@
+
+
+// 1. Переменные (должны быть первыми)
+@import 'variables';
+
+// 2. Миксины (до основного кода)
+@import 'mixins';
+
+// 3. Базовые стили
+@import 'base';
+
+// 4. Раскладка и структура
+@import 'layout';
+
+// 5. Компоненты
+@import 'components';
+
+// 6. Утилиты (последними для переопределения)
+@import 'utilities';
+
+// Дополнительные стили (существующие, пока не перенесены)
+// Можно постепенно перенести в соответствующие модули
+
+/* Дополнительные медиа-запросы из исходного CSS */
+@media (max-width: 575.98px) {
+  .navbar-brand span { 
+    font-size: 1rem; 
+  }
+}
+
+/* Специфичные правила для форм */
+input:required:invalid, 
+select:required:invalid, 
+textarea:required:invalid {
+  border-color: $brand-danger;
+}
+
+input:required:valid, 
+select:required:valid, 
+textarea:required:valid {
+  border-color: $brand-success;
+}

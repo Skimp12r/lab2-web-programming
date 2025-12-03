@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#fff4e5"/>
+  <g stroke="#fd7e14" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="180" y="150" width="280" height="60" rx="16" fill="#fff"/>
+    <path d="M460 150v-30m0 120v-30"/>
+  </g>
+  <text x="50%" y="55%" text-anchor="middle" fill="#fd7e14" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Свеча зажигания</text>
+</svg>
+

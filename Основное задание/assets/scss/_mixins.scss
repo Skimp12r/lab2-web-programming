@@ -1,0 +1,101 @@
+
+
+
+@mixin transform($property) {
+  -webkit-transform: $property;
+  -ms-transform: $property;
+  transform: $property;
+}
+
+// Transition с расширенными возможностями
+@mixin transition($properties: all, $duration: $transition-base, $timing: ease, $delay: 0s) {
+  transition: $properties $duration $timing $delay;
+}
+
+// Медиа-запросы (из лекции ЛР2: структура медиа-запроса)
+@mixin media-xs {
+  @media (max-width: #{$bp-xs}) {
+    @content;
+  }
+}
+
+@mixin media-sm {
+  @media (min-width: #{$bp-sm}) {
+    @content;
+  }
+}
+
+@mixin media-md {
+  @media (min-width: #{$bp-md}) {
+    @content;
+  }
+}
+
+@mixin media-lg {
+  @media (min-width: #{$bp-lg}) {
+    @content;
+  }
+}
+
+@mixin media-xl {
+  @media (min-width: #{$bp-xl}) {
+    @content;
+  }
+}
+
+@mixin media-xxl {
+  @media (min-width: #{$bp-xxl}) {
+    @content;
+  }
+}
+
+// Медиа между брейкпоинтами
+@mixin media-between($min, $max) {
+  @media (min-width: #{$min}) and (max-width: #{$max - 1px}) {
+    @content;
+  }
+}
+
+// Миксин для скрытия элементов (доступность)
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// Центрирование блока
+@mixin center-block {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Очистка флоатов (если нужно для совместимости)
+@mixin clearfix {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+// Flex-центрирование
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Миксин для hover/focus состояний
+@mixin hover-focus {
+  &:hover,
+  &:focus {
+    @content;
+  }
+}
